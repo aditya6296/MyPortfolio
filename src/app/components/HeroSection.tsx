@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 const roles = [
   "Full Stack Developer",
   "MERN Stack Engineer",
+  "AI Agent Builder",
   "Tech Enthusiast",
 ];
 
@@ -95,7 +96,8 @@ export default function HeroSection() {
               transition={{ delay: 0.6 }}
             >
               I craft modern web experiences with clean code and thoughtful
-              design. Specializing in the MERN stack and Next.js ecosystem.
+              design. Specializing in the MERN stack, Next.js and AI-powered
+              applications.
             </motion.p>
 
             {/* CTA Buttons */}

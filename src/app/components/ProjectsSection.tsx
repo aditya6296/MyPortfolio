@@ -5,7 +5,33 @@ import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  liveUrl?: string;
+  githubUrl: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "BlueDrop",
+    description:
+      "Full-stack water delivery platform with storefront, admin panel and a Python tool-calling AI agent that takes orders by chat. WhatsApp ordering, Razorpay payments, distance-based delivery, live tracking and PWA.",
+    image: "/bluedrop.svg",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
+      "FastAPI",
+      "AI Agents",
+      "Razorpay",
+    ],
+    liveUrl: "https://blue-drop-landing.vercel.app",
+    githubUrl: "https://github.com/aditya6296",
+  },
   {
     title: "Square Foundation",
     description:
@@ -57,15 +83,17 @@ export default function ProjectsSection() {
 
               {/* Action buttons overlay */}
               <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-accent text-white shadow-lg hover:bg-accent-light transition-colors"
-                  aria-label="View live"
-                >
-                  <FiExternalLink size={20} />
-                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-xl bg-accent text-white shadow-lg hover:bg-accent-light transition-colors"
+                    aria-label="View live"
+                  >
+                    <FiExternalLink size={20} />
+                  </a>
+                )}
                 <a
                   href={project.githubUrl}
                   target="_blank"
@@ -101,7 +129,7 @@ export default function ProjectsSection() {
 
               {/* Bottom link */}
               <a
-                href={project.liveUrl}
+                href={project.liveUrl ?? project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-accent hover:text-accent-light transition-colors group/link"

@@ -14,6 +14,7 @@ import {
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
+const CONTACT_EMAIL = "adittyakumar721@gmail.com";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -22,15 +23,36 @@ export default function ContactSection() {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // Fallback when the form service is unavailable: hand the message to the
+  // visitor's own mail app so it still reaches me.
+  const openMailApp = () => {
+    const subject = `New message from ${formData.name} via Portfolio`;
+    const body = `${formData.message}\n\n— ${formData.name} (${formData.email})`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (!WEB3FORMS_KEY) {
+      openMailApp();
+      return;
+    }
+
     setStatus("loading");
+    setErrorMessage("");
 
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
           name: formData.name,
@@ -48,12 +70,11 @@ export default function ContactSection() {
         setFormData({ name: "", email: "", message: "" });
         setTimeout(() => setStatus("idle"), 5000);
       } else {
+        setErrorMessage(data.message || "");
         setStatus("error");
-        setTimeout(() => setStatus("idle"), 4000);
       }
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
     }
   };
 
@@ -86,10 +107,10 @@ export default function ContactSection() {
               <div>
                 <p className="text-sm text-foreground-muted">Email</p>
                 <a
-                  href="mailto:adittyakumar721@gmail.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-foreground font-medium hover:text-accent transition-colors"
                 >
-                  adittyakumar721@gmail.com
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>
@@ -241,8 +262,17 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <FiAlertCircle />
-                Something went wrong. Please try again or email me directly.
+                <FiAlertCircle className="shrink-0" />
+                <span>
+                  {errorMessage || "Something went wrong."}{" "}
+                  <button
+                    type="button"
+                    onClick={openMailApp}
+                    className="underline hover:text-red-300"
+                  >
+                    Send it by email instead
+                  </button>
+                </span>
               </motion.div>
             )}
           </form>

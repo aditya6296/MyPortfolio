@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
-import { FiCode, FiLayers, FiZap } from "react-icons/fi";
+import { FiCode, FiCpu, FiLayers, FiZap } from "react-icons/fi";
 
 const highlights = [
   {
@@ -14,6 +14,11 @@ const highlights = [
     icon: <FiLayers size={24} />,
     title: "Full Stack",
     description: "End-to-end development from database design to pixel-perfect UIs.",
+  },
+  {
+    icon: <FiCpu size={24} />,
+    title: "AI Integration",
+    description: "Building tool-calling LLM agents that plug into real backends safely and reliably.",
   },
   {
     icon: <FiZap size={24} />,
@@ -54,6 +59,14 @@ export default function AboutSection() {
             maintainable code that scales.
           </p>
           <p className="text-lg leading-relaxed text-foreground-muted">
+            Lately I&apos;ve been building{" "}
+            <span className="text-accent font-medium">AI agents</span> into real
+            products — tool-calling LLM agents with Python and FastAPI that take
+            orders by chat, answer from live business data, and automate
+            marketing, with confirmation steps guarding every irreversible
+            action.
+          </p>
+          <p className="text-lg leading-relaxed text-foreground-muted">
             My approach is simple:{" "}
             <span className="text-foreground italic">
               listen, design, build, refine.
@@ -75,6 +88,10 @@ export default function AboutSection() {
               "Tailwind CSS",
               "Git",
               "REST APIs",
+              "Python",
+              "FastAPI",
+              "AI Agents",
+              "LLM Tool Calling",
             ].map((tag) => (
               <span
                 key={tag}
