@@ -16,7 +16,7 @@ export default function SectionWrapper({
   return (
     <motion.section
       id={id}
-      className={`py-20 md:py-28 px-4 sm:px-6 lg:px-8 ${className}`}
+      className={`py-20 md:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip ${className}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}

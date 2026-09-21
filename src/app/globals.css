@@ -116,3 +116,157 @@ body {
   pointer-events: none;
   z-index: 0;
 }
+
+/* ===== Cursor Spotlight (cards) =====
+   --mx / --my are set by SpotlightCard on mouse move */
+.spotlight {
+  position: relative;
+  --spot-color: var(--accent-glow);
+}
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+/* soft fill that follows the cursor */
+.spotlight::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color),
+    transparent 65%
+  );
+  z-index: 1;
+}
+/* 1px border highlight that follows the cursor */
+.spotlight::after {
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-light),
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  z-index: 2;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* ===== Button Shine Sweep ===== */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  left: 150%;
+}
+
+/* ===== Aurora Orbs ===== */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(60px, -40px, 0) scale(1.15); }
+  66% { transform: translate3d(-40px, 50px, 0) scale(0.92); }
+}
+.aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-slow {
+  animation-duration: 26s;
+  animation-direction: reverse;
+}
+
+/* ===== Rotating Gradient Ring (profile photo) ===== */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.ring-spin {
+  background: conic-gradient(
+    from 0deg,
+    var(--gradient-start),
+    var(--gradient-end),
+    transparent 40%,
+    var(--gradient-mid) 70%,
+    var(--gradient-start)
+  );
+  animation: spin-slow 8s linear infinite;
+}
+
+/* ===== Skills Marquee ===== */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ===== Animated Gradient Border (AI highlights) ===== */
+@keyframes border-flow {
+  to { background-position: 200% 0; }
+}
+.ai-border {
+  position: relative;
+}
+.ai-border > .ai-border-line {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--gradient-start),
+    var(--gradient-end),
+    #22d3ee,
+    var(--gradient-start)
+  );
+  background-size: 200% 100%;
+  animation: border-flow 4s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora,
+  .ring-spin,
+  .marquee-track,
+  .ai-border > .ai-border-line {
+    animation: none;
+  }
+  .btn-shine::after { display: none; }
+}

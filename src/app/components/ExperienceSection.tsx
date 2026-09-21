@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
+import SpotlightCard from "./SpotlightCard";
 import { FiBriefcase, FiBookOpen, FiCode } from "react-icons/fi";
 
 const timeline = [
@@ -68,7 +69,7 @@ export default function ExperienceSection() {
                 i % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12 md:text-left"
               }`}
             >
-              <div className="p-5 rounded-2xl border border-border bg-background-card hover:border-accent/30 transition-colors duration-300">
+              <SpotlightCard className="p-5 rounded-2xl border border-border bg-background-card hover:border-accent/30 transition-colors duration-300">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   <span className="inline-block px-3 py-1 text-xs font-mono rounded-md bg-accent-glow text-accent border border-accent/20">
                     {item.period}
@@ -92,7 +93,7 @@ export default function ExperienceSection() {
                 <p className="text-foreground-muted text-sm mt-3 leading-relaxed">
                   {item.description}
                 </p>
-              </div>
+              </SpotlightCard>
             </div>
 
             {/* Timeline Dot */}

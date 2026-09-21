@@ -1,8 +1,8 @@
 "use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
+import SpotlightCard from "./SpotlightCard";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 
 type Project = {
@@ -62,9 +62,10 @@ export default function ProjectsSection() {
 
       <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
         {projects.map((project, i) => (
-          <motion.div
+          <SpotlightCard
             key={project.title}
-            className="group relative rounded-2xl border border-border bg-background-card overflow-hidden hover:border-accent/30 transition-all duration-500"
+            tilt={4}
+            className="group relative rounded-2xl border border-border bg-background-card overflow-hidden hover:border-accent/30 transition-colors duration-500"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: i * 0.2 }}
@@ -141,7 +142,7 @@ export default function ProjectsSection() {
                 />
               </a>
             </div>
-          </motion.div>
+          </SpotlightCard>
         ))}
       </div>
     </SectionWrapper>

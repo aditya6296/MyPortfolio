@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
+import SpotlightCard from "./SpotlightCard";
 import { FiCode, FiCpu, FiLayers, FiZap } from "react-icons/fi";
 
 const highlights = [
@@ -106,7 +107,7 @@ export default function AboutSection() {
         {/* Highlight Cards */}
         <div className="lg:col-span-2 space-y-4">
           {highlights.map((item, i) => (
-            <motion.div
+            <SpotlightCard
               key={item.title}
               className="group p-5 rounded-2xl border border-border bg-background-card hover:border-accent/30 transition-all duration-300"
               initial={{ opacity: 0, x: 20 }}
@@ -127,7 +128,7 @@ export default function AboutSection() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

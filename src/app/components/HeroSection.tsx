@@ -1,9 +1,18 @@
 "use client";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import Image from "next/image";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { FiArrowDown, FiDownload } from "react-icons/fi";
-import { useEffect, useState } from "react";
+import { HiSparkles } from "react-icons/hi2";
+import { MouseEvent, useEffect, useState } from "react";
+import NeuralBackground from "./NeuralBackground";
+import AgentTerminal from "./AgentTerminal";
+import Magnetic from "./Magnetic";
 
 const roles = [
   "Full Stack Developer",
@@ -41,17 +50,37 @@ export default function HeroSection() {
     return () => clearTimeout(timer);
   }, [text, isDeleting, roleIndex]);
 
+  // Soft glow that trails the cursor across the hero
+  const glowX = useSpring(useMotionValue(-600), { stiffness: 60, damping: 20 });
+  const glowY = useSpring(useMotionValue(-600), { stiffness: 60, damping: 20 });
+  const glow = useMotionTemplate`radial-gradient(600px circle at ${glowX}px ${glowY}px, var(--accent-glow), transparent 70%)`;
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    glowX.set(e.clientX - rect.left);
+    glowY.set(e.clientY - rect.top);
+  };
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-24 lg:pt-32"
+      onMouseMove={handleMouseMove}
     >
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:64px_64px]" />
 
-      {/* Gradient Orbs */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[var(--gradient-start)] rounded-full opacity-10 blur-[128px]" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-[var(--gradient-end)] rounded-full opacity-10 blur-[128px]" />
+      {/* Aurora Orbs */}
+      <div className="aurora absolute top-1/4 -left-32 w-96 h-96 bg-[var(--gradient-start)] rounded-full opacity-[0.16] blur-[128px]" />
+      <div className="aurora aurora-slow absolute bottom-1/4 -right-32 w-96 h-96 bg-[var(--gradient-end)] rounded-full opacity-[0.16] blur-[128px]" />
+      <div className="aurora aurora-slow absolute -top-24 right-1/3 w-80 h-80 bg-cyan-400 rounded-full opacity-[0.07] blur-[128px]" />
+
+      {/* Neural mesh + cursor glow */}
+      <NeuralBackground />
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: glow }}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
@@ -62,7 +91,18 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            
+            {/* AI Badge */}
+            <motion.div
+              className="ai-border inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-mono text-foreground-muted"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              <span className="ai-border-line" />
+              <HiSparkles className="text-accent" />
+              Full Stack <span className="text-accent">×</span> AI Agents
+            </motion.div>
+
             {/* Main Heading */}
             <motion.h1
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
@@ -107,21 +147,25 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
             >
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-accent-light text-white font-medium transition-all duration-300 shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:-translate-y-0.5"
-              >
-                View My Work
-                <FiArrowDown className="group-hover:translate-y-0.5 transition-transform" />
-              </a>
-              <a
-                href="/Aditya_Kumar__Resume.pdf"
-                download="Aditya_Kumar__Resume.pdf"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-border hover:border-border-hover text-foreground font-medium transition-all duration-300 hover:-translate-y-0.5 hover:bg-background-card"
-              >
-                <FiDownload className="group-hover:-translate-y-0.5 transition-transform" />
-                Resume
-              </a>
+              <Magnetic>
+                <a
+                  href="#projects"
+                  className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-mid)] text-white font-medium transition-shadow duration-300 shadow-lg shadow-accent/25 hover:shadow-accent/50"
+                >
+                  View My Work
+                  <FiArrowDown className="group-hover:translate-y-0.5 transition-transform" />
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href="/Aditya-Kumar-Resume.pdf"
+                  download="Aditya-Kumar-Resume.pdf"
+                  className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl glass hover:border-border-hover text-foreground font-medium transition-colors duration-300"
+                >
+                  <FiDownload className="group-hover:-translate-y-0.5 transition-transform" />
+                  Resume
+                </a>
+              </Magnetic>
             </motion.div>
 
             {/* Social Links */}
@@ -152,47 +196,49 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Profile Image */}
+          {/* Profile Image + Agent Terminal */}
           <motion.div
-            className="relative"
+            className="relative flex flex-col items-center gap-8 w-full lg:w-[24rem] shrink-0"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.4, duration: 0.8, type: "spring" }}
           >
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80">
+            <div className="relative w-56 h-56 sm:w-64 sm:h-64">
               {/* Glow Ring */}
               <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] opacity-20 blur-2xl animate-pulse" />
-              {/* Border Ring */}
-              <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] opacity-50" />
+              {/* Rotating Border Ring */}
+              <div className="ring-spin absolute -inset-1 rounded-full opacity-80" />
               {/* Image */}
               <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-background">
                 <Image
-                  src="/Aditya_Img.jpg"
+                  src="/aditya-profile.jpg"
                   alt="Aditya Kumar"
                   fill
                   className="object-cover"
                   priority
                 />
               </div>
+
+              {/* Floating Badge */}
+              <motion.div
+                className="absolute -top-2 -right-10 px-4 py-2 rounded-xl glass border border-glass-border shadow-lg"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+              >
+                <span className="text-sm font-medium">
+                  🚀 <span className="gradient-text font-semibold">MERN + AI</span>
+                </span>
+              </motion.div>
             </div>
 
-            {/* Floating Badge */}
-            <motion.div
-              className="absolute -bottom-4 -right-4 px-4 py-2 rounded-xl glass border border-glass-border shadow-lg"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            >
-              <span className="text-sm font-medium">
-                🚀 <span className="gradient-text font-semibold">MERN Stack</span>
-              </span>
-            </motion.div>
+            <AgentTerminal />
           </motion.div>
         </div>
       </div>
 
       {/* Scroll Down Indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
