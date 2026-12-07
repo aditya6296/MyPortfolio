@@ -3,7 +3,7 @@ import Image from "next/image";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
 import SpotlightCard from "./SpotlightCard";
-import { FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiLock } from "react-icons/fi";
 
 type Project = {
   title: string;
@@ -11,10 +11,28 @@ type Project = {
   image: string;
   tags: string[];
   liveUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
+  badge?: string;
 };
 
 const projects: Project[] = [
+  {
+    title: "HR Portal",
+    description:
+      "Built solo: an HR platform sold to companies, one database per company. Attendance with biometric and face-verified punch, payroll and payslips, letters with OTP e-sign, role-based access, an employee PWA and an AI 'Ask HR' assistant.",
+    image: "/hr-portal.svg",
+    tags: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
+      "Redis",
+      "Multi-tenant",
+      "RBAC",
+      "PWA",
+    ],
+    badge: "Built at FluxusForge · Private codebase",
+  },
   {
     title: "BlueDrop",
     description:
@@ -83,6 +101,7 @@ export default function ProjectsSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-background-card via-transparent to-transparent opacity-60" />
 
               {/* Action buttons overlay */}
+              {(project.liveUrl || project.githubUrl) && (
               <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300">
                 {project.liveUrl && (
                   <a
@@ -95,6 +114,7 @@ export default function ProjectsSection() {
                     <FiExternalLink size={20} />
                   </a>
                 )}
+                {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
@@ -104,7 +124,9 @@ export default function ProjectsSection() {
                 >
                   <FiGithub size={20} />
                 </a>
+                )}
               </div>
+              )}
             </div>
 
             {/* Content */}
@@ -128,19 +150,26 @@ export default function ProjectsSection() {
                 {project.description}
               </p>
 
-              {/* Bottom link */}
-              <a
-                href={project.liveUrl ?? project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-accent hover:text-accent-light transition-colors group/link"
-              >
-                View Project
-                <FiExternalLink
-                  size={14}
-                  className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"
-                />
-              </a>
+              {/* Bottom link, or a note when the code is private */}
+              {project.liveUrl || project.githubUrl ? (
+                <a
+                  href={project.liveUrl ?? project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-accent hover:text-accent-light transition-colors group/link"
+                >
+                  View Project
+                  <FiExternalLink
+                    size={14}
+                    className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"
+                  />
+                </a>
+              ) : project.badge ? (
+                <span className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground-muted">
+                  <FiLock size={14} className="text-accent" />
+                  {project.badge}
+                </span>
+              ) : null}
             </div>
           </SpotlightCard>
         ))}

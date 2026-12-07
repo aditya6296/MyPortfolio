@@ -12,7 +12,7 @@ const timeline = [
     org: "FluxusForge",
     period: "Jan 2026 — Present",
     description:
-      "Building and maintaining scalable backend services and REST APIs. Working with Node.js, Express, and MongoDB to deliver high-performance server-side solutions in a fast-paced product team.",
+      "Designed and built the company's multi-tenant HR SaaS end to end, solo: attendance with biometric and face-verified punch, payroll and payslips, OTP e-sign, role-based access and an employee PWA. Node.js, MongoDB, Redis and React.",
     icon: <FiBriefcase />,
     current: true,
   },
