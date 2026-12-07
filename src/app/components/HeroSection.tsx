@@ -147,7 +147,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
             >
-              <Magnetic>
+              <Magnetic strength={0.1}>
                 <a
                   href="#projects"
                   className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-mid)] text-white font-medium transition-shadow duration-300 shadow-lg shadow-accent/25 hover:shadow-accent/50"
@@ -156,7 +156,7 @@ export default function HeroSection() {
                   <FiArrowDown className="group-hover:translate-y-0.5 transition-transform" />
                 </a>
               </Magnetic>
-              <Magnetic>
+              <Magnetic strength={0.1}>
                 <a
                   href="/Aditya-Kumar-Resume.pdf"
                   download="Aditya-Kumar-Resume.pdf"

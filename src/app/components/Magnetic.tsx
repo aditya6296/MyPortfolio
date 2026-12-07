@@ -11,8 +11,9 @@ interface MagneticProps {
 /** Pulls its child slightly toward the cursor while hovered. */
 export default function Magnetic({ children, strength = 0.3 }: MagneticProps) {
   const reduceMotion = useReducedMotion();
-  const x = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 });
-  const y = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 });
+  // Damped enough that the element settles without bouncing.
+  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 26 });
+  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 26 });
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     if (reduceMotion) return;
