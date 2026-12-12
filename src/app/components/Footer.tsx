@@ -13,12 +13,12 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}
           <div className="text-center sm:text-left">
-            <a href="#home" className="text-lg font-bold tracking-tight">
+            <a href="/#home" className="text-lg font-bold tracking-tight">
               <span className="gradient-text">Aditya</span>
               <span className="text-foreground-muted font-normal">.dev</span>
             </a>
             <p className="text-sm text-foreground-muted mt-1">
-              Building digital experiences with passion.
+              Full-stack engineer. Backend at heart.
             </p>
           </div>
 

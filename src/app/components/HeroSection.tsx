@@ -7,7 +7,7 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
-import { FiArrowDown, FiDownload } from "react-icons/fi";
+import { FiArrowDown, FiArrowRight, FiDownload } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
 import { MouseEvent, useEffect, useState } from "react";
 import NeuralBackground from "./NeuralBackground";
@@ -15,10 +15,10 @@ import AgentTerminal from "./AgentTerminal";
 import Magnetic from "./Magnetic";
 
 const roles = [
-  "Full Stack Developer",
-  "MERN Stack Engineer",
-  "AI Agent Builder",
-  "Tech Enthusiast",
+  "Full-stack engineer",
+  "Backend & systems",
+  "Multi-tenant SaaS",
+  "AI in production",
 ];
 
 export default function HeroSection() {
@@ -100,7 +100,7 @@ export default function HeroSection() {
             >
               <span className="ai-border-line" />
               <HiSparkles className="text-accent" />
-              Full Stack <span className="text-accent">×</span> AI Agents
+              Building HR SaaS <span className="text-accent">@</span> FluxusForge
             </motion.div>
 
             {/* Main Heading */}
@@ -135,9 +135,13 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              I craft modern web experiences with clean code and thoughtful
-              design. Specializing in the MERN stack, Next.js and AI-powered
-              applications.
+              As the{" "}
+              <span className="text-foreground font-medium">
+                sole engineer at FluxusForge
+              </span>
+              , I designed and built a multi-tenant HR SaaS — attendance,
+              payroll, e‑sign and access control — now in production at
+              multiple companies.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -147,15 +151,16 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
             >
-              <Magnetic strength={0.1}>
-                <a
+              {/* Kept still on purpose: no magnetic pull, shine or glow */}
+              <a
                   href="#projects"
-                  className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-mid)] text-white font-medium transition-shadow duration-300 shadow-lg shadow-accent/25 hover:shadow-accent/50"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-mid)] text-white font-medium shadow-md shadow-accent/20 hover:opacity-90 transition-opacity duration-200"
                 >
-                  View My Work
-                  <FiArrowDown className="group-hover:translate-y-0.5 transition-transform" />
+                  {/* Short label on phones keeps both buttons on one row */}
+                  <span className="sm:hidden">My work</span>
+                  <span className="hidden sm:inline">View my work</span>
+                  <FiArrowRight />
                 </a>
-              </Magnetic>
               <Magnetic strength={0.1}>
                 <a
                   href="/Aditya-Kumar-Resume.pdf"
@@ -226,7 +231,7 @@ export default function HeroSection() {
                 transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
               >
                 <span className="text-sm font-medium">
-                  🚀 <span className="gradient-text font-semibold">MERN + AI</span>
+                  <span className="gradient-text font-semibold">In production</span>
                 </span>
               </motion.div>
             </div>

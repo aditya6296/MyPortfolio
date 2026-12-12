@@ -79,10 +79,10 @@ export default function ContactSection() {
   };
 
   return (
-    <SectionWrapper id="contact">
+    <SectionWrapper id="contact" className="bg-background-secondary">
       <SectionHeading
         title="Get In Touch"
-        subtitle="Have a project in mind or want to collaborate? Let's talk."
+        subtitle="A role, a project, or a question about anything on this site"
       />
 
       <div className="grid lg:grid-cols-5 gap-12">
@@ -95,8 +95,9 @@ export default function ContactSection() {
           viewport={{ once: true }}
         >
           <p className="text-foreground-muted text-lg leading-relaxed">
-            I&apos;m always open to discussing new projects, creative ideas, or
-            opportunities to be part of something great.
+            The fastest way to reach me is email. If you&apos;d like a walkthrough
+            of the HR Portal&apos;s architecture, say so — I&apos;m happy to go
+            through it on a call.
           </p>
 
           <div className="space-y-4">
@@ -217,7 +218,7 @@ export default function ContactSection() {
                 onChange={(e) =>
                   setFormData({ ...formData, message: e.target.value })
                 }
-                placeholder="Tell me about your project..."
+                placeholder="What would you like to talk about?"
                 rows={5}
                 required
                 className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-foreground-muted/50 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/25 transition-all resize-none"

@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -9,11 +10,20 @@ const navLinks = [
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Writing", href: "#writing" },
   { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
+  // On a sub-page the sections live on the home page; mark the one it belongs to.
+  const [activeSection, setActiveSection] = useState(
+    pathname?.startsWith("/projects")
+      ? "projects"
+      : pathname?.startsWith("/writing")
+        ? "writing"
+        : "home"
+  );
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -69,7 +79,12 @@ export default function Navbar() {
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
     const el = document.getElementById(href.slice(1));
-    el?.scrollIntoView({ behavior: "smooth" });
+    if (!el) {
+      // Not on the home page: go there and land on the section.
+      window.location.href = "/" + href;
+      return;
+    }
+    el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (

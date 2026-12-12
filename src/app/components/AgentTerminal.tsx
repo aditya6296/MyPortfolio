@@ -8,9 +8,9 @@ const script: Line[] = [
   { kind: "cmd", text: 'agent.run("who is aditya?")' },
   { kind: "tool", text: "tool: get_profile()" },
   { kind: "tool", text: "tool: list_projects()" },
-  { kind: "ok", text: "Full Stack + AI Agent developer" },
-  { kind: "ok", text: "Shipped: BlueDrop — AI ordering agent" },
-  { kind: "ok", text: "Stack: MERN · Next.js · Python/FastAPI" },
+  { kind: "ok", text: "Full-stack engineer, backend-heavy" },
+  { kind: "ok", text: "Built solo: multi-tenant HR SaaS" },
+  { kind: "ok", text: "Stack: Fastify · MongoDB · Redis · React" },
 ];
 
 const TYPE_SPEED = 38;

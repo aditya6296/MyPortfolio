@@ -5,7 +5,21 @@ import SectionHeading from "./SectionHeading";
 import SpotlightCard from "./SpotlightCard";
 import { FiBriefcase, FiBookOpen, FiCode } from "react-icons/fi";
 
-const timeline = [
+type Role = { title: string; period: string; description: string };
+
+type Item = {
+  type: string;
+  title: string;
+  org: string;
+  period: string;
+  description?: string;
+  /** Several roles at one company, newest first: shown as a promotion. */
+  roles?: Role[];
+  icon: React.ReactNode;
+  current: boolean;
+};
+
+const timeline: Item[] = [
   {
     type: "work",
     title: "Backend Developer",
@@ -17,12 +31,24 @@ const timeline = [
     current: true,
   },
   {
-    type: "internship",
-    title: "Full Stack Developer — Intern & Trainee",
-    org: "Programming Pathshala",
+    type: "work",
+    title: "Programming Pathshala",
+    org: "Intern → Frontend Developer",
     period: "Oct 2024 — Sep 2025",
-    description:
-      "Completed intensive full stack training and worked on real-world projects. Built production-grade applications using the MERN stack, gained hands-on experience with DSA, and agile workflows.",
+    roles: [
+      {
+        title: "Frontend Developer",
+        period: "Apr 2025 — Sep 2025",
+        description:
+          "Moved into the product team after the internship. Built and shipped React interfaces for the company's learning platform, from components to API integration.",
+      },
+      {
+        title: "Full Stack Developer Intern",
+        period: "Oct 2024 — Mar 2025",
+        description:
+          "Intensive full-stack training on real projects: MERN applications, data structures and algorithms, and agile workflows.",
+      },
+    ],
     icon: <FiCode />,
     current: false,
   },
@@ -74,6 +100,11 @@ export default function ExperienceSection() {
                   <span className="inline-block px-3 py-1 text-xs font-mono rounded-md bg-accent-glow text-accent border border-accent/20">
                     {item.period}
                   </span>
+                  {item.roles && (
+                    <span className="inline-block px-2.5 py-1 text-xs font-medium rounded-md bg-green-500/10 text-green-400 border border-green-500/20">
+                      Promoted
+                    </span>
+                  )}
                   {item.current && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md bg-green-500/10 text-green-400 border border-green-500/20">
                       <span className="relative flex h-1.5 w-1.5">
@@ -90,9 +121,41 @@ export default function ExperienceSection() {
                 <p className="text-accent text-sm font-medium mt-1">
                   {item.org}
                 </p>
-                <p className="text-foreground-muted text-sm mt-3 leading-relaxed">
-                  {item.description}
-                </p>
+                {item.description && (
+                  <p className="text-foreground-muted text-sm mt-3 leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+
+                {/* Roles at one company: a small inner timeline, newest first */}
+                {item.roles && (
+                  <ol className="mt-5 text-left">
+                    {item.roles.map((role, r) => {
+                      const last = r === item.roles!.length - 1;
+                      return (
+                        // Plain flex: a rail column (dot + line) beside the text,
+                        // so nothing depends on absolute offsets.
+                        <li key={role.title} className="flex gap-3">
+                          <div className="flex flex-col items-center pt-1.5">
+                            <span className="h-2.5 w-2.5 shrink-0 rounded-full border-2 border-accent" />
+                            {!last && <span className="mt-1.5 w-px flex-1 bg-border" />}
+                          </div>
+                          <div className={last ? "" : "pb-5"}>
+                            <h4 className="font-semibold text-foreground leading-snug">
+                              {role.title}
+                            </h4>
+                            <p className="mt-0.5 text-xs font-mono text-foreground-muted">
+                              {role.period}
+                            </p>
+                            <p className="text-foreground-muted text-sm mt-2 leading-relaxed">
+                              {role.description}
+                            </p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
               </SpotlightCard>
             </div>
 
