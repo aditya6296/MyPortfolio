@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03201a"/>
+      <stop offset="0.55" stop-color="#064e3b"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="920" fill="url(#bg)"/>
+  <circle cx="1080" cy="100" r="260" fill="#34d399" opacity="0.08"/>
+  <circle cx="110" cy="860" r="220" fill="#6ee7b7" opacity="0.07"/>
+
+  <!-- title -->
+  <text x="600" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="100" font-weight="800" fill="#ffffff">HR Portal</text>
+  <text x="600" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500" fill="#a7f3d0">Multi-tenant HR SaaS · built solo</text>
+
+  <!-- chips: one centred row -->
+  <g font-family="Consolas, monospace" font-size="21" fill="#ecfdf5" text-anchor="middle">
+    <rect x="195" y="322" width="130" height="42" rx="10" fill="#ffffff" opacity="0.12"/>
+    <text x="260" y="350">React</text>
+    <rect x="337" y="322" width="140" height="42" rx="10" fill="#ffffff" opacity="0.12"/>
+    <text x="407" y="350">Node.js</text>
+    <rect x="489" y="322" width="150" height="42" rx="10" fill="#ffffff" opacity="0.12"/>
+    <text x="564" y="350">MongoDB</text>
+    <rect x="651" y="322" width="120" height="42" rx="10" fill="#ffffff" opacity="0.12"/>
+    <text x="711" y="350">Redis</text>
+    <rect x="783" y="322" width="110" height="42" rx="10" fill="#ffffff" opacity="0.12"/>
+    <text x="838" y="350">RBAC</text>
+    <rect x="905" y="322" width="100" height="42" rx="10" fill="#ffffff" opacity="0.12"/>
+    <text x="955" y="350">PWA</text>
+  </g>
+
+  <!-- dashboard mock, centred under the title -->
+  <g transform="translate(330 420) scale(1.125)">
+    <rect width="480" height="360" rx="22" fill="#ffffff" opacity="0.10"/>
+    <rect x="1" y="1" width="478" height="358" rx="21" fill="none" stroke="#a7f3d0" stroke-opacity="0.35"/>
+
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <rect x="24" y="24" width="136" height="84" rx="14" fill="#ffffff" opacity="0.12"/>
+      <text x="40" y="54" font-size="15" fill="#a7f3d0">Present</text>
+      <text x="40" y="90" font-size="30" font-weight="700" fill="#ffffff">94%</text>
+      <rect x="172" y="24" width="136" height="84" rx="14" fill="#ffffff" opacity="0.12"/>
+      <text x="188" y="54" font-size="15" fill="#a7f3d0">On leave</text>
+      <text x="188" y="90" font-size="30" font-weight="700" fill="#ffffff">6</text>
+      <rect x="320" y="24" width="136" height="84" rx="14" fill="#ffffff" opacity="0.12"/>
+      <text x="336" y="54" font-size="15" fill="#a7f3d0">Payroll</text>
+      <text x="336" y="90" font-size="24" font-weight="700" fill="#ffffff">Ready</text>
+    </g>
+
+    <g fill="url(#bar)">
+      <rect x="40"  y="210" width="34" height="100" rx="6"/>
+      <rect x="96"  y="180" width="34" height="130" rx="6"/>
+      <rect x="152" y="195" width="34" height="115" rx="6"/>
+      <rect x="208" y="160" width="34" height="150" rx="6"/>
+      <rect x="264" y="175" width="34" height="135" rx="6"/>
+      <rect x="320" y="150" width="34" height="160" rx="6"/>
+      <rect x="376" y="168" width="34" height="142" rx="6"/>
+    </g>
+    <line x1="24" y1="318" x2="456" y2="318" stroke="#a7f3d0" stroke-opacity="0.4"/>
+  </g>
+</svg>

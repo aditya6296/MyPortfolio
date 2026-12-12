@@ -3,38 +3,40 @@ import { motion } from "framer-motion";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
 import SpotlightCard from "./SpotlightCard";
-import { FiCode, FiCpu, FiLayers, FiZap } from "react-icons/fi";
+import { FiActivity, FiDatabase, FiShield, FiFileText } from "react-icons/fi";
 
-const highlights = [
+/** How I work — each principle carries one piece of evidence from real work. */
+const principles = [
   {
-    icon: <FiCode size={24} />,
-    title: "Clean Code",
-    description: "Writing maintainable, scalable code following best practices and design patterns.",
+    icon: <FiActivity size={20} />,
+    title: "Measure, then optimise",
+    proof:
+      "The busiest endpoint never answered under 500 ms. I measured why, moved it to an in-memory cache, and kept it correct across a cluster.",
   },
   {
-    icon: <FiLayers size={24} />,
-    title: "Full Stack",
-    description: "End-to-end development from database design to pixel-perfect UIs.",
+    icon: <FiDatabase size={20} />,
+    title: "Let the database enforce the rule",
+    proof:
+      "Duplicate requests are refused by unique indexes, not by hoping every code path remembers to check.",
   },
   {
-    icon: <FiCpu size={24} />,
-    title: "AI Integration",
-    description: "Building tool-calling LLM agents that plug into real backends safely and reliably.",
+    icon: <FiShield size={20} />,
+    title: "Make retries harmless",
+    proof:
+      "Background jobs retry on failure, so each one is written to run twice without doing anything twice.",
   },
   {
-    icon: <FiZap size={24} />,
-    title: "Performance",
-    description: "Optimized applications with fast load times and smooth user experiences.",
+    icon: <FiFileText size={20} />,
+    title: "Write it down",
+    proof:
+      "I audit my own code for security, bugs and edge cases, and fix the findings in priority order.",
   },
 ];
 
 export default function AboutSection() {
   return (
     <SectionWrapper id="about">
-      <SectionHeading
-        title="About Me"
-        subtitle="Get to know the developer behind the code"
-      />
+      <SectionHeading title="About Me" subtitle="What I build, and how I think about it" />
 
       <div className="grid lg:grid-cols-5 gap-12 items-start">
         {/* Story */}
@@ -46,73 +48,43 @@ export default function AboutSection() {
           viewport={{ once: true }}
         >
           <p className="text-lg leading-relaxed text-foreground-muted">
-            I&apos;m{" "}
-            <span className="text-foreground font-semibold">Aditya Kumar</span>,
-            a dedicated Full Stack Developer passionate about building fast,
-            user-friendly, and scalable web applications. I work primarily with
-            the <span className="text-accent font-medium">MERN stack</span> —
-            MongoDB, Express.js, React, and Node.js.
+            I&apos;m <span className="text-foreground font-semibold">Aditya Kumar</span>,
+            a full-stack engineer who leans towards the backend: data models,
+            APIs, caching, queues and the parts that must not break on payroll
+            day.
           </p>
           <p className="text-lg leading-relaxed text-foreground-muted">
-            I love designing smooth user interfaces and solving backend
-            challenges. With deep experience in JavaScript, React, and modern
-            tooling like Next.js and Tailwind CSS, I focus on writing clean,
-            maintainable code that scales.
+            At <span className="text-foreground font-medium">FluxusForge</span> I
+            designed and built our HR product as the sole engineer — a multi-tenant
+            SaaS that covers attendance from biometric
+            machines and face-verified punches, payroll, letters with OTP
+            e&#8209;sign, role-based access and an employee app. It runs in
+            production at multiple companies.
           </p>
           <p className="text-lg leading-relaxed text-foreground-muted">
-            Lately I&apos;ve been building{" "}
-            <span className="text-accent font-medium">AI agents</span> into real
-            products — tool-calling LLM agents with Python and FastAPI that take
-            orders by chat, answer from live business data, and automate
-            marketing, with confirmation steps guarding every irreversible
-            action.
+            I also build AI features into real products: tool-calling agents
+            that take orders by chat, and an assistant that answers HR
+            questions from a company&apos;s own data — with a confirmation step
+            in front of anything that can&apos;t be undone.
           </p>
           <p className="text-lg leading-relaxed text-foreground-muted">
-            My approach is simple:{" "}
-            <span className="text-foreground italic">
-              listen, design, build, refine.
-            </span>{" "}
-            I turn ideas into high-performing digital products with thoughtful UX
-            and solid architecture.
+            Right now I&apos;m going deeper into system design: how the things I
+            built hold up at ten times the load, and what I would change.
           </p>
-
-          {/* Tech Tags */}
-          <div className="flex flex-wrap gap-2 pt-4">
-            {[
-              "JavaScript",
-              "TypeScript",
-              "React",
-              "Next.js",
-              "Node.js",
-              "Express",
-              "MongoDB",
-              "Tailwind CSS",
-              "Git",
-              "REST APIs",
-              "Python",
-              "FastAPI",
-              "AI Agents",
-              "LLM Tool Calling",
-            ].map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1.5 text-sm rounded-lg bg-background-card border border-border text-foreground-muted"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         </motion.div>
 
-        {/* Highlight Cards */}
+        {/* Principles */}
         <div className="lg:col-span-2 space-y-4">
-          {highlights.map((item, i) => (
+          <p className="text-xs font-mono uppercase tracking-widest text-accent">
+            How I work
+          </p>
+          {principles.map((item, i) => (
             <SpotlightCard
               key={item.title}
-              className="group p-5 rounded-2xl border border-border bg-background-card hover:border-accent/30 transition-all duration-300"
+              className="group p-5 rounded-2xl border border-border bg-background-card hover:border-accent/30 transition-colors duration-300"
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.12 }}
               viewport={{ once: true }}
             >
               <div className="flex items-start gap-4">
@@ -120,11 +92,9 @@ export default function AboutSection() {
                   {item.icon}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">
-                    {item.title}
-                  </h3>
+                  <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
                   <p className="text-sm text-foreground-muted leading-relaxed">
-                    {item.description}
+                    {item.proof}
                   </p>
                 </div>
               </div>

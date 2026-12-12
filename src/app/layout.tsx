@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aditya Kumar | Full Stack Developer",
+  title: "Aditya Kumar | Full-stack Engineer",
   description:
-    "Full Stack Developer specializing in MERN stack, building fast, scalable, and user-friendly web applications.",
+    "Full-stack engineer. As the sole engineer at FluxusForge, I designed and built a multi-tenant HR SaaS — attendance, payroll, e-sign and access control, in production at multiple companies.",
   keywords: [
     "Aditya Kumar",
     "Full Stack Developer",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Aditya Kumar" }],
   openGraph: {
-    title: "Aditya Kumar | Full Stack Developer",
+    title: "Aditya Kumar | Full-stack Engineer",
     description:
-      "Full Stack Developer specializing in MERN stack, building fast, scalable, and user-friendly web applications.",
+      "Full-stack engineer. As the sole engineer at FluxusForge, I designed and built a multi-tenant HR SaaS — attendance, payroll, e-sign and access control, in production at multiple companies.",
     type: "website",
   },
 };
